@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "FarmConnect Zambia: website and backend (Node.js + PostgreSQL)",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "MIT",
   "author": "Msimuko Cephas",
   "main": "server.js",
   "scripts": { "start": "node server.js" },
