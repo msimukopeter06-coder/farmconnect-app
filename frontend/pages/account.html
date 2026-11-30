@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My account – FarmConnect Zambia</title>
+<meta name="description" content="Create a free FarmConnect account or log in to post products, land and transport.">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="account-page">
+<main class="account-main">
+<section class="auth-layout" aria-label="FarmConnect account access">
+  <aside class="auth-story">
+    <img class="auth-story-image" src="images/market-stall.webp" srcset="images/market-stall-640.webp 640w, images/market-stall.webp 1200w" sizes="(min-width:900px) 48vw, 100vw" width="1200" height="800" alt="Fresh produce displayed at a local market" fetchpriority="high">
+    <div class="auth-story-shade"></div>
+    <a class="auth-back" href="index.html"><span aria-hidden="true">←</span> Back to FarmConnect</a>
+    <div class="auth-story-copy">
+      <span class="auth-kicker"><i class="ic" data-ic="sprout"></i> GROW • CONNECT • TRADE</span>
+      <h1>Good things grow when we connect.</h1>
+      <p>Reach more buyers, discover local produce and build new opportunities for your farm.</p>
+      <div class="auth-benefits">
+        <div><span class="auth-benefit-icon"><i class="ic" data-ic="shopping-basket"></i></span><span><b>Find local markets</b><small>Discover produce and services around Zambia.</small></span></div>
+        <div><span class="auth-benefit-icon"><i class="ic" data-ic="store"></i></span><span><b>Put your farm out there</b><small>List products, land or transport in one place.</small></span></div>
+        <div><span class="auth-benefit-icon"><i class="ic" data-ic="handshake"></i></span><span><b>Connect directly</b><small>Talk to buyers and sellers without the runaround.</small></span></div>
+      </div>
+    </div>
+    <p class="auth-image-credit">FarmConnect Zambia <span>·</span> A marketplace for local agriculture</p>
+  </aside>
+
+  <section class="auth-panel" id="acctOut">
+    <div class="auth-panel-inner">
+      <a class="auth-mobile-brand" href="index.html"><i class="ic" data-ic="wheat"></i> FarmConnect <small>ZAMBIA</small></a>
+      <div class="auth-heading">
+        <span class="auth-eyebrow">YOUR FARMCONNECT ACCOUNT</span>
+        <h2 id="acctTitle">Create your account</h2>
+        <p>Join the community connecting Zambia's farmers, buyers and service providers.</p>
+      </div>
+      <div class="auth-tabs" role="tablist" aria-label="Choose account action">
+        <button class="pri" id="tabReg" type="button" role="tab" aria-selected="true" aria-controls="regform"><i class="ic" data-ic="user-plus"></i> Create account</button>
+        <button id="tabLog" type="button" role="tab" aria-selected="false" aria-controls="logform"><i class="ic" data-ic="log-in"></i> Log in</button>
+      </div>
+      <form id="regform" class="auth-form" autocomplete="on">
+        <label for="regName">Your name</label>
+        <input id="regName" name="name" placeholder="e.g. Mary Banda" required maxlength="50" autocomplete="name">
+        <label for="regLogin">Phone number or email</label>
+        <input id="regLogin" name="login" placeholder="e.g. 0977 123 456" required maxlength="80" autocomplete="username">
+        <div class="auth-field-grid">
+          <div><label for="regPassword">Create password</label><input id="regPassword" name="password" type="password" placeholder="At least 6 characters" required minlength="6" maxlength="100" autocomplete="new-password"></div>
+          <div><label for="regPassword2">Confirm password</label><input id="regPassword2" name="password2" type="password" placeholder="Repeat password" required minlength="6" maxlength="100" autocomplete="new-password"></div>
+        </div>
+        <button class="pri full auth-submit" type="submit">Create my free account <i class="ic" data-ic="arrow-right"></i></button>
+      </form>
+      <form id="logform" class="auth-form" hidden autocomplete="on">
+        <label for="logLogin">Phone number or email</label>
+        <input id="logLogin" name="login" placeholder="Enter your phone number or email" required maxlength="80" autocomplete="username">
+        <label for="logPassword">Password</label>
+        <input id="logPassword" name="password" type="password" placeholder="Enter your password" required maxlength="100" autocomplete="current-password">
+        <button class="pri full auth-submit" type="submit">Log in to FarmConnect <i class="ic" data-ic="arrow-right"></i></button>
+      </form>
+      <p class="note fmsg auth-message" id="acctMsg" role="status" aria-live="polite"></p>
+      <div class="auth-assurance"><i class="ic" data-ic="shield-check"></i><span><b>Your details stay private.</b> Your phone number or email is used to access your account.</span></div>
+      <p class="auth-browse">Just looking around? <a href="market.html">Browse the marketplace</a> — no account needed.</p>
+    </div>
+  </section>
+</section>
+
+<div id="acctIn" hidden>
+<div class="card"><h3 id="hello"></h3><p>Your account is ready. You can now post your products, land and transport.</p>
+<div class="cta">
+<a class="btn p lg" href="market.html"><i class="ic" data-ic="shopping-cart"></i> Post a product</a>
+<a class="btn lg" href="land.html"><i class="ic" data-ic="land-plot"></i> List land</a>
+<a class="btn lg" href="transport.html"><i class="ic" data-ic="truck"></i> Post transport</a>
+</div>
+<p><button type="button" id="logout"><i class="ic" data-ic="log-out"></i> Log out</button></p></div>
+<section class="dashboard-overview" aria-label="Your FarmConnect activity">
+<div><span class="eyebrow">YOUR FARMCONNECT</span><h2>Seller dashboard</h2><p class="note">Keep track of your public listings and manage posts from one place.</p></div>
+<div class="dashboard-stats" id="dashboardStats"><div class="dashboard-stat"><strong id="productTotal">0</strong><span>Products</span></div><div class="dashboard-stat"><strong id="landTotal">0</strong><span>Land posts</span></div><div class="dashboard-stat"><strong id="transportTotal">0</strong><span>Transport posts</span></div></div>
+</section>
+<div class="dashboard-section-heading"><div><h2>My posts</h2><p class="note">Your active posts appear here. You can remove a post if it is no longer available.</p></div><a class="btn p" href="market.html#lform">+ Add product</a></div>
+<div class="grid" id="myposts"></div>
+</div>
+</main>
+<script src="js/data.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/common.js"></script>
+<script src="js/account.js"></script>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="light">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Village Market – FarmConnect Zambia</title>
+<meta name="description" content="Post and find crops, vegetables, livestock, eggs and honey from Zambian farmers.">
+<link rel="icon" type="image/svg+xml" href="images/favicon.svg">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main>
+<section class="phero">
+<img src="images/market-stall.webp" srcset="images/market-stall-640.webp 640w, images/market-stall.webp 1200w" sizes="(min-width:1100px) 1100px, 100vw" style="--pos:center 55%" width="1200" height="800" alt="A village market stall with tomatoes, rape greens and cabbages, each with a price sign" fetchpriority="high">
+<div class="txt"><span class="market-kicker">FARMCONNECT MARKETPLACE</span><h1><i class="ic" data-ic="shopping-cart"></i> <span data-i18n="h_m">Village Market</span></h1><p>Discover fresh produce from Zambian farmers. Buy local, sell with confidence and connect directly.</p><div class="market-hero-actions"><a class="btn p" href="#lform"><i class="ic" data-ic="user-plus"></i> List your produce</a><span class="market-free-note">Free for farmers · Direct buyer connections</span></div></div>
+</section>
+<section class="market-intro"><div><span class="eyebrow">FOR FARMERS & BUYERS</span><h2>A better way to trade local produce</h2><p class="note">Browse what is available, compare prices and contact sellers directly. Have something to sell? Create a free listing in a few steps.</p></div><div class="market-points"><span><i class="ic" data-ic="map-pin"></i> Local sellers</span><span><i class="ic" data-ic="message-circle"></i> Direct contact</span><span><i class="ic" data-ic="sprout"></i> Farmer friendly</span></div></section>
+<div class="market-layout"><aside class="market-sell-panel"><div class="market-form-heading"><span class="form-icon"><i class="ic" data-ic="shopping-cart"></i></span><div><h2>Sell your produce</h2><p class="note">Create a listing for buyers to find.</p></div></div>
+<form id="lform">
+<input name="title" placeholder="Product (e.g. Maize, 50kg bags)" required maxlength="80">
+<select name="cat"><option>Crops</option><option>Vegetables</option><option>Fruit</option><option>Livestock</option><option>Eggs &amp; Dairy</option><option>Honey &amp; Other</option></select>
+<input name="price" placeholder="Price (e.g. K250 per bag)" required maxlength="40">
+<input name="qty" placeholder="Quantity available" maxlength="40">
+<input name="village" placeholder="Village / area" required maxlength="60">
+<input name="name" placeholder="Your name" required maxlength="50">
+<input name="phone" placeholder="Phone / WhatsApp (+260...)" required inputmode="tel" maxlength="20">
+<input type="file" name="photo" accept="image/*" aria-label="Product photo">
+<textarea class="full" name="desc" rows="2" placeholder="Short description (quality, harvest date, delivery)" maxlength="300"></textarea>
+<button class="pri full" type="submit" data-i18n="post">Post my product</button>
+</form>
+<p class="note dbnote"></p>
+</aside>
+<section class="market-browse"><div class="browse-heading"><div><span class="eyebrow">THE VILLAGE MARKET</span><h2>Find what you need</h2><p class="note">Explore products from farmers and sellers around Zambia.</p></div><span class="listing-count" id="listingCount">Loading listings…</span></div>
+<div class="market-tools">
+<div class="market-search"><input id="q" placeholder="Search products, sellers or villages…" aria-label="Search products, sellers or villages"></div>
+<div class="market-filter-row"><label class="market-filter-field"><span>Location</span><input id="villageFilter" placeholder="e.g. Chingola" aria-label="Filter by location"></label><label class="market-filter-field"><span>Sort by</span><select id="sortListings" aria-label="Sort listings"><option value="newest">Newest first</option><option value="price-low">Price: low to high</option><option value="price-high">Price: high to low</option><option value="title">Product name</option></select></label></div>
+</div>
+<div class="tabs" id="filters" aria-label="Filter products by category"></div>
+<div class="grid" id="listings" aria-live="polite"></div></section></div>
+<dialog class="market-dialog" id="productDialog" aria-labelledby="detailTitle"><button class="dialog-close" type="button" data-close="productDialog" aria-label="Close product details">×</button><div id="productDetail"></div></dialog>
+<dialog class="market-dialog seller-dialog" id="sellerDialog" aria-labelledby="sellerTitle"><button class="dialog-close" type="button" data-close="sellerDialog" aria-label="Close seller profile">×</button><div id="sellerDetail"></div></dialog>
+</main>
+<script src="js/data.js"></script>
+<script src="js/icons.js"></script>
+<script src="js/common.js"></script>
+<script src="js/market.js"></script>
+</body>
+</html>
