@@ -5,7 +5,7 @@
    - images: cached after the first view
    - public lists (market, land, transport, alerts): latest copy you saw when offline
    Accounts and personal data are never cached. Change VERSION to force every phone to refresh. */
-const VERSION="fc-v2",SHELL=VERSION+"-shell",IMG=VERSION+"-img",DATA=VERSION+"-data";
+const VERSION="fc-v3",SHELL=VERSION+"-shell",IMG=VERSION+"-img",DATA=VERSION+"-data";
 const PRECACHE=["/","/weather.html","/market.html","/land.html","/transport.html","/help.html","/about.html","/account.html",
  "/css/style.css","/js/data.js","/js/icons.js","/js/common.js","/js/home.js","/js/weather.js","/js/market.js","/js/land.js","/js/transport.js","/js/help.js","/js/about.js","/js/account.js","/images/favicon.svg"];
 const LISTS=/^\/api\/(listings|lands|transport|alerts|rains|stats)$/;
