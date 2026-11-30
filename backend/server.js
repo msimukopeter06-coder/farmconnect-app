@@ -2,7 +2,7 @@
 /* FarmConnect Zambia: backend server.
    (c) Msimuko Cephas. All rights reserved.
 
-   - Serves the website (index.html) and a JSON API under /api.
+   - Serves the website (frontend/pages) and a JSON API under /api.
    - Saves posts in PostgreSQL when DATABASE_URL is set (permanent).
    - Without DATABASE_URL it keeps posts in a local file (temporary on free hosting).
    - /admin lets the owner read messages and hide or delete posts (needs ADMIN_PASSWORD). */
@@ -295,12 +295,75 @@ const SECURITY = {
     "img-src 'self' data: blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'none'; form-action 'self'"
 };
 
-/* ---------- Pages ---------- */
-function loadPage(file) {
-  const raw = fs.readFileSync(path.join(__dirname, file));
-  return { raw, gz: zlib.gzipSync(raw, { level: 9 }), etag: '"' + crypto.createHash('sha1').update(raw).digest('hex') + '"' };
+const FRONTEND_DIR = path.resolve(__dirname, '..', 'frontend');
+
+/* ---------- Pages and static files ----------
+   /            -> frontend/pages/index.html
+   /x.html      -> frontend/pages/x.html
+   /css|js|images/... -> frontend/components/...
+   /sw.js       -> frontend/components/js/sw.js (served from the root so it can cover the whole site)
+   Text files are gzipped once and kept in memory; every file gets an ETag so repeat visits get a 304. */
+const TYPES = {
+  '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
+  '.svg': 'image/svg+xml', '.webp': 'image/webp', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg',
+  '.png': 'image/png', '.gif': 'image/gif', '.ico': 'image/x-icon'
+};
+const GZIP_EXT = new Set(['.html', '.css', '.js', '.svg']);
+const CACHE_CONTROL = {
+  '.html': 'no-cache',                                          // always revalidate (cheap 304)
+  '.css': 'public, max-age=3600, stale-while-revalidate=86400',
+  '.js': 'public, max-age=3600, stale-while-revalidate=86400',
+  '.svg': 'public, max-age=604800'
+};
+const IMAGE_CACHE = 'public, max-age=604800';                   // photos: one week
+const fileCache = new Map();                                    // path -> { mtime, raw, gz, etag }
+
+function loadFile(file) {
+  const mtime = fs.statSync(file).mtimeMs;
+  const hit = fileCache.get(file);
+  if (hit && hit.mtime === mtime) return hit;
+  const raw = fs.readFileSync(file);
+  const ext = path.extname(file).toLowerCase();
+  const entry = {
+    mtime, raw,
+    gz: GZIP_EXT.has(ext) && raw.length > 512 ? zlib.gzipSync(raw, { level: 9 }) : null,
+    etag: '"' + crypto.createHash('sha1').update(raw).digest('hex') + '"'
+  };
+  fileCache.set(file, entry);
+  return entry;
 }
-const INDEX = loadPage('index.html');
+
+function serveStatic(req, res, pathname) {
+  let relative = pathname === '/' ? 'pages/index.html' : pathname.replace(/^\/+/, '');
+  if (relative === 'sw.js') relative = 'components/js/sw.js';
+  if (/^[^/]+\.html$/.test(relative)) relative = 'pages/' + relative;
+  if (/^(?:css|js|images)\//.test(relative)) relative = 'components/' + relative;
+  if (/^(?:pages\/[^/]+\.html|components\/(?:css|js|images)\/[^/]+)$/.test(relative) === false) return false;
+
+  const file = path.resolve(FRONTEND_DIR, relative);
+  if (!file.startsWith(FRONTEND_DIR + path.sep)) return false;
+
+  let f;
+  try { f = loadFile(file); } catch (e) { return false; }
+
+  const ext = path.extname(file).toLowerCase();
+  const h = Object.assign({
+    'Content-Type': TYPES[ext] || 'application/octet-stream',
+    'Cache-Control': CACHE_CONTROL[ext] || IMAGE_CACHE,
+    'ETag': f.etag,
+    'Vary': 'Accept-Encoding'
+  }, SECURITY);
+  if (relative === 'components/js/sw.js') { h['Cache-Control'] = 'no-cache'; h['Service-Worker-Allowed'] = '/'; }
+
+  if (req.headers['if-none-match'] === f.etag) { res.writeHead(304, h); res.end(); return true; }
+  if (f.gz && /\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
+    h['Content-Encoding'] = 'gzip'; h['Content-Length'] = f.gz.length;
+    res.writeHead(200, h); res.end(f.gz); return true;
+  }
+  h['Content-Length'] = f.raw.length;
+  res.writeHead(200, h); res.end(f.raw);
+  return true;
+}
 
 const ADMIN_HTML = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex"><title>FarmConnect admin</title>
@@ -333,19 +396,13 @@ async function handle(req, res) {
   const p = url.pathname.replace(/\/+$/, '') || '/';
   const ip = clientIp(req);
 
-  if (req.method === 'GET' && (p === '/' || p === '/index.html')) {
-    const h = Object.assign({ 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-cache', 'ETag': INDEX.etag, 'Vary': 'Accept-Encoding' }, SECURITY);
-    if (req.headers['if-none-match'] === INDEX.etag) { res.writeHead(304, h); return res.end(); }
-    if (/\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
-      h['Content-Encoding'] = 'gzip'; h['Content-Length'] = INDEX.gz.length; res.writeHead(200, h); return res.end(INDEX.gz);
-    }
-    res.writeHead(200, h); return res.end(INDEX.raw);
-  }
   if (req.method === 'GET' && p === '/admin') {
     res.writeHead(200, Object.assign({}, SECURITY, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' }));
     return res.end(ADMIN_HTML);
   }
   if (req.method === 'GET' && p === '/healthz') return send(res, 200, { ok: true, storage: store.kind });
+
+  if (req.method === 'GET' && serveStatic(req, res, p)) return;
 
   if (!p.startsWith('/api/')) return send(res, 404, { error: 'Not found' });
   const name = p.slice(5);
@@ -452,7 +509,7 @@ async function handle(req, res) {
 
 const server = http.createServer((req, res) => {
   handle(req, res).catch(err => {
-    console.error('Request error:', err && err.message);
+    console.error('Request error:', req.method, req.url, err && (err.stack || err.message));
     if (!res.headersSent) send(res, 500, { error: 'Server error. Please try again.' });
     else res.end();
   });
