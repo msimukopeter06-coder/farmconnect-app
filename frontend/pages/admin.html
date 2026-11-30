@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FarmConnect Admin</title>
+<style>
+body{font-family:Arial;background:#f4f4f4;margin:0;padding:15px}
+h1{color:#2e7d32;text-align:center}
+.card{background:white;padding:15px;border-radius:10px;margin-bottom:15px;box-shadow:0 2px 5px #ccc}
+button{background:#2e7d32;color:white;border:none;padding:10px 15px;border-radius:8px;margin:3px;cursor:pointer}
+button.active{background:#1b5e20}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{border:1px solid #ddd;padding:8px;text-align:left}
+th{background:#2e7d32;color:white}
+input{width:95%;padding:10px;margin:5px 0;border:1px solid #ccc;border-radius:8px}
+.hidden{display:none}
+#login{max-width:350px;margin:60px auto;background:white;padding:20px;border-radius:10px;text-align:center}
+</style>
+</head>
+<body>
+
+<div id="login">
+<h1>🌾 FarmConnect<br>Admin Login</h1>
+<p>Enter admin password</p>
+<input type="password" id="pass" placeholder="Password">
+<br><button onclick="login()">Login</button>
+<p style="font-size:12px;color:gray">Default password: admin123<br>Change it later in code</p>
+</div>
+
+<div id="dashboard" class="hidden">
+<h1>🌾 FarmConnect Admin Dashboard</h1>
+<p style="text-align:center"><a href="index.html">← Back to Website</a> | <button onclick="logout()">Logout</button></p>
+
+<div class="card">
+<h3>📊 Quick Stats</h3>
+<p>👨‍🌾 Farmers: <b id="countFarmers">0</b> | 🛒 Orders: <b id="countOrders">0</b> | 💬 Messages: <b id="countMessages">0</b></p>
+</div>
+
+<div class="card">
+<button id="btnFarmers" class="active" onclick="showTab('farmers')">👨‍🌾 Farmers</button>
+<button id="btnOrders" onclick="showTab('orders')">🛒 Orders / Products</button>
+<button id="btnMessages" onclick="showTab('messages')">💬 Messages</button>
+<button onclick="clearAll()" style="background:#c62828">Clear All Data</button>
+</div>
+
+<div id="tab-farmers" class="card">
+<h3>👨‍🌾 Farmers / Users Who Registered</h3>
+<table><thead><tr><th>Name</th><th>Phone</th><th>Location</th><th>Date</th></tr></thead><tbody id="farmersTable"></tbody></table>
+<p style="color:gray;font-size:13px">No farmers yet? Data will appear here when someone registers.</p>
+</div>
+
+<div id="tab-orders" class="card hidden">
+<h3>🛒 Orders / Products</h3>
+<table><thead><tr><th>Customer</th><th>Product</th><th>Qty</th><th>Price</th><th>Date</th></tr></thead><tbody id="ordersTable"></tbody></table>
+</div>
+
+<div id="tab-messages" class="card hidden">
+<h3>💬 Messages / Contact Form</h3>
+<table><thead><tr><th>Name</th><th>Phone</th><th>Message</th><th>Date</th></tr></thead><tbody id="messagesTable"></tbody></table>
+</div>
+
+<div class="card">
+<h3>➕ Add Test Data (to see how it looks)</h3>
+<button onclick="addTest()">Add 1 Test Farmer + Order + Message</button>
+</div>
+</div>
+
+<script>
+function login(){
+  if(document.getElementById('pass').value==='admin123'){
+    document.getElementById('login').classList.add('hidden');
+    document.getElementById('dashboard').classList.remove('hidden');
+    loadData();
+  } else { alert('Wrong password'); }
+}
+function logout(){ location.reload(); }
+function showTab(t){
+  ['farmers','orders','messages'].forEach(x=>{
+    document.getElementById('tab-'+x).classList.add('hidden');
+    document.getElementById('btn'+x.charAt(0).toUpperCase()+x.slice(1)).classList.remove('active');
+  });
+  document.getElementById('tab-'+t).classList.remove('hidden');
+  document.getElementById('btn'+t.charAt(0).toUpperCase()+t.slice(1)).classList.add('active');
+}
+function getData(k){ return JSON.parse(localStorage.getItem(k)||'[]'); }
+function loadData(){
+  let f=getData('farmconnect_farmers'), o=getData('farmconnect_orders'), m=getData('farmconnect_messages');
+  document.getElementById('countFarmers').innerText=f.length;
+  document.getElementById('countOrders').innerText=o.length;
+  document.getElementById('countMessages').innerText=m.length;
+  document.getElementById('farmersTable').innerHTML=f.map(x=><tr><td>${x.name}</td><td>${x.phone}</td><td>${x.location}</td><td>${x.date}</td></tr>).join('')||'<tr><td colspan=4>No data yet</td></tr>';
+  document.getElementById('ordersTable').innerHTML=o.map(x=><tr><td>${x.name}</td><td>${x.product}</td><td>${x.qty}</td><td>${x.price}</td><td>${x.date}</td></tr>).join('')||'<tr><td colspan=5>No data yet</td></tr>';
+  document.getElementById('messagesTable').innerHTML=m.map(x=><tr><td>${x.name}</td><td>${x.phone}</td><td>${x.message}</td><td>${x.date}</td></tr>).join('')||'<tr><td colspan=4>No data yet</td></tr>';
+}
+function addTest(){
+  let d=new Date().toLocaleString();
+  let f=getData('farmconnect_farmers'); f.push({name:'Peter Test',phone:'0977000000',location:'Ndola',date:d}); localStorage.setItem('farmconnect_farmers',JSON.stringify(f));
+  let o=getData('farmconnect_orders'); o.push({name:'Peter Test',product:'Maize 50kg',qty:'2',price:'K500',date:d}); localStorage.setItem('farmconnect_orders',JSON.stringify(o));
+  let m=getData('farmconnect_messages'); m.push({name:'Peter Test',phone:'0977000000',message:'Hello I want to buy maize',date:d}); localStorage.setItem('farmconnect_messages',JSON.stringify(m));
+  loadData(); alert('Test data added!');
+}
+function clearAll(){ if(confirm('Delete all data?')){ localStorage.removeItem('farmconnect_farmers'); localStorage.removeItem('farmconnect_orders'); localStorage.removeItem('farmconnect_messages'); loadData(); } }
+</script>
+</body>
+</html>
