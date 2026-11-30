@@ -1,7 +1,7 @@
 {
   "name": "farmconnect",
   "version": "1.0.0",
-  "description": "FarmConnect Zambia: website and backend (Node.js + PostgreSQL)",
+  "description": "FarmConnect Zambia",
   "private": true,
   "license": "MIT",
   "author": "Msimuko Cephas",
