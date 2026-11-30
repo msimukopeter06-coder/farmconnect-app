@@ -66,20 +66,37 @@
   </section>
 </section>
 
-<div id="acctIn" hidden>
-<div class="card"><h3 id="hello"></h3><p>Your account is ready. You can now post your products, land and transport.</p>
-<div class="cta">
-<a class="btn p lg" href="market.html"><i class="ic" data-ic="shopping-cart"></i> Post a product</a>
-<a class="btn lg" href="land.html"><i class="ic" data-ic="land-plot"></i> List land</a>
-<a class="btn lg" href="transport.html"><i class="ic" data-ic="truck"></i> Post transport</a>
-</div>
-<p><button type="button" id="logout"><i class="ic" data-ic="log-out"></i> Log out</button></p></div>
-<section class="dashboard-overview" aria-label="Your FarmConnect activity">
-<div><span class="eyebrow">YOUR FARMCONNECT</span><h2>Seller dashboard</h2><p class="note">Keep track of your public listings and manage posts from one place.</p></div>
-<div class="dashboard-stats" id="dashboardStats"><div class="dashboard-stat"><strong id="productTotal">0</strong><span>Products</span></div><div class="dashboard-stat"><strong id="landTotal">0</strong><span>Land posts</span></div><div class="dashboard-stat"><strong id="transportTotal">0</strong><span>Transport posts</span></div></div>
+<div id="acctIn" class="dash" hidden>
+<section class="dash-profile" aria-label="Your profile">
+  <span class="dash-avatar" id="dashAvatar" aria-hidden="true">?</span>
+  <div class="dash-who"><span class="eyebrow">YOUR FARMCONNECT</span><h1 id="hello"></h1><p class="note" id="dashLogin"></p></div>
+  <button type="button" id="logout" class="dash-logout"><i class="ic" data-ic="log-out"></i> Log out</button>
 </section>
-<div class="dashboard-section-heading"><div><h2>My posts</h2><p class="note">Your active posts appear here. You can remove a post if it is no longer available.</p></div><a class="btn p" href="market.html#lform">+ Add product</a></div>
-<div class="grid" id="myposts"></div>
+
+<section class="dash-block" aria-label="Quick actions">
+  <h2 class="dash-h">What would you like to do?</h2>
+  <div class="dash-actions">
+    <a class="dash-action" href="market.html#lform"><span class="dash-ico"><i class="ic" data-ic="shopping-cart"></i></span><span class="dash-txt"><b>Post a product</b><small>Sell crops, livestock, eggs or honey</small></span><i class="ic dash-go" data-ic="arrow-right"></i></a>
+    <a class="dash-action" href="land.html"><span class="dash-ico"><i class="ic" data-ic="land-plot"></i></span><span class="dash-txt"><b>List land</b><small>Farmland, plots or leases</small></span><i class="ic dash-go" data-ic="arrow-right"></i></a>
+    <a class="dash-action" href="transport.html"><span class="dash-ico"><i class="ic" data-ic="truck"></i></span><span class="dash-txt"><b>Post transport</b><small>Offer a vehicle or ask for a lift</small></span><i class="ic dash-go" data-ic="arrow-right"></i></a>
+  </div>
+</section>
+
+<section class="dash-block" aria-label="Your activity">
+  <div class="dashboard-stats dash-stats" id="dashboardStats">
+    <button type="button" class="dashboard-stat" data-filter="listings"><strong id="productTotal">0</strong><span>Products</span></button>
+    <button type="button" class="dashboard-stat" data-filter="lands"><strong id="landTotal">0</strong><span>Land posts</span></button>
+    <button type="button" class="dashboard-stat" data-filter="trips"><strong id="transportTotal">0</strong><span>Transport posts</span></button>
+  </div>
+</section>
+
+<section class="dash-block" aria-label="My posts">
+  <div class="dash-posts-head">
+    <div><h2 class="dash-h">My posts</h2><p class="note">Your active posts. Remove a post once it is no longer available.</p></div>
+  </div>
+  <div class="tabs dash-tabs" id="postFilters" role="tablist" aria-label="Filter my posts"></div>
+  <div class="grid dash-grid" id="myposts" aria-live="polite"></div>
+</section>
 </div>
 </main>
 <script src="js/data.js"></script>

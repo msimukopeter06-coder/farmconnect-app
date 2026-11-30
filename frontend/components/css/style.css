@@ -627,3 +627,117 @@ body.account-page #acctIn{
   body.account-page .auth-layout{min-height:650px}
   body.account-page .account-main{align-items:flex-start}
 }
+
+
+/* =========================================================
+   MOBILE FIXES — market overflow + header fit
+   Root cause: the market grid used "1fr" (= minmax(auto,1fr)), so the
+   non-wrapping category tabs forced the column to ~630px on phones.
+   ========================================================= */
+.market-layout{grid-template-columns:minmax(0,1fr)}
+.market-layout>*,.market-browse>*,.market-tools>*,.browse-heading>*{min-width:0}
+.market-browse,.market-sell-panel{min-width:0;max-width:100%}
+.market-browse #filters{max-width:100%;margin-left:0;margin-right:0}
+@media(min-width:900px){.market-layout{grid-template-columns:minmax(290px,350px) minmax(0,1fr)}}
+
+/* Header must fit 320px: brand can shrink, tagline and language box tighten */
+header.site>div{min-width:0}
+.brand{min-width:0;flex:0 1 auto}
+.brand>span:last-child{overflow:hidden;text-overflow:ellipsis}
+.tools{flex:0 0 auto;min-width:0}
+@media(max-width:420px){
+ header.site{padding-left:10px;padding-right:10px}
+ header.site>div{gap:8px;min-height:56px}
+ .brand small{display:none}
+ .brand .logo{padding:5px}
+ #lang{max-width:96px;padding:4px 6px;font-size:.8rem}
+ .tools{gap:6px}
+}
+
+/* Mobile hero: let the banner grow with its text instead of clipping it */
+@media(max-width:559px){
+ .market-page .phero,.phero:has(.market-kicker){height:auto;min-height:260px;display:flex;align-items:flex-end}
+ .phero:has(.market-kicker)>img{position:absolute}
+ .phero:has(.market-kicker) .txt{position:relative;padding:60px 18px 20px}
+ .phero:has(.market-kicker) h1{font-size:1.65rem}
+ .phero:has(.market-kicker) p{font-size:.94rem}
+ .market-points span{white-space:normal}
+ .listing-count{white-space:normal}
+}
+@media(max-width:559px){.phero:has(.market-kicker)::after{background:linear-gradient(to top,rgba(10,35,20,.85) 0%,rgba(10,35,20,.55) 55%,rgba(10,35,20,.25) 100%)}}
+
+
+/* =========================================================
+   LOGGED-IN ACCOUNT DASHBOARD
+   Signed-in users get the normal site chrome back (header, bottom nav,
+   footer), the login/photo panel is removed, and the dashboard is laid
+   out as profile → quick actions → stats → posts.
+   ========================================================= */
+body.account-page.signed-in{display:block;background:var(--bg)}
+body.account-page.signed-in > header.site{display:block !important}
+body.account-page.signed-in > footer.site{display:block !important}
+body.account-page.signed-in .auth-layout{display:none !important}
+body.account-page.signed-in .account-main{display:block;max-width:1100px !important;margin:0 auto !important;padding:18px 16px 28px !important;width:100%}
+@media(max-width:699px){body.account-page.signed-in > .bar{display:flex !important}body.account-page.signed-in{padding-bottom:68px}}
+
+.dash{max-width:1000px;margin:0 auto;display:grid;gap:22px}
+.dash-block{min-width:0}
+.dash-h{margin:0 0 4px;font-size:1.2rem;border:0;padding:0;color:var(--tx)}
+
+/* Profile header */
+.dash-profile{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:16px;padding:20px;background:linear-gradient(135deg,#edf5ee 0%,#fff 100%);border:1px solid #dce9dd;border-radius:22px;box-shadow:var(--shadow)}
+.dash-avatar{width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--pri);color:#fff;font-size:1.7rem;font-weight:800;box-shadow:0 6px 16px rgba(33,107,67,.28)}
+.dash-who{min-width:0}
+.dash-who .eyebrow{margin-bottom:2px}
+.dash-who h1{margin:0;font-size:clamp(1.4rem,4.5vw,2rem);line-height:1.15;letter-spacing:-.04em;color:var(--tx);overflow-wrap:anywhere}
+.dash-who .note{margin:3px 0 0;overflow-wrap:anywhere}
+.dash-logout{display:inline-flex;align-items:center;gap:8px;background:#fff;border-color:#d7e1d8;color:#4b5d51;min-height:44px;padding:9px 16px}
+@media(max-width:560px){
+ .dash-profile{grid-template-columns:auto minmax(0,1fr);padding:16px;gap:12px;border-radius:18px}
+ .dash-avatar{width:52px;height:52px;font-size:1.4rem}
+ .dash-logout{grid-column:1/-1;justify-content:center;width:100%}
+}
+
+/* Quick actions */
+.dash-actions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:10px}
+.dash-action{display:flex;align-items:center;gap:13px;padding:16px;background:#fff;border:1px solid var(--bd);border-radius:18px;text-decoration:none;color:var(--tx);transition:transform .2s,box-shadow .2s,border-color .2s;min-width:0}
+.dash-action:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:#bfd6c4}
+.dash-ico{flex:0 0 46px;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:var(--acc);color:var(--pri);font-size:1.3rem}
+.dash-txt{flex:1;min-width:0;display:grid;gap:1px}
+.dash-txt b{font-size:.98rem;color:var(--tx)}
+.dash-txt small{font-size:.8rem;color:var(--mut);line-height:1.35}
+.dash-go{color:var(--pri);flex:none;transition:transform .2s}
+.dash-action:hover .dash-go{transform:translateX(4px)}
+@media(max-width:760px){.dash-actions{grid-template-columns:1fr;gap:10px}.dash-action{padding:14px}}
+
+/* Stats (tap to filter) */
+.dash-stats{gap:12px}
+.dash-stats .dashboard-stat{font:inherit;cursor:pointer;padding:16px 10px;min-height:0;border-radius:16px;color:var(--tx);box-shadow:none;transition:border-color .2s,background .2s,transform .2s}
+.dash-stats .dashboard-stat:hover{transform:translateY(-2px);box-shadow:none;border-color:#bfd6c4}
+.dash-stats .dashboard-stat.active{background:var(--acc);border-color:var(--pri)}
+@media(max-width:380px){.dash-stats{gap:8px}.dashboard-stat span{font-size:.7rem}}
+
+/* My posts */
+.dash-posts-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.dash-posts-head .note{margin:0}
+.dash-tabs{margin:12px 0 14px}
+.dash-tabs button{background:#fff;border-color:var(--bd);color:#526257;border-radius:999px;padding:9px 15px;min-height:42px}
+.dash-tabs button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.dash-grid{gap:16px}
+@media(min-width:760px){.dash-grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}}
+.dash-post.card.pic{display:flex;flex-direction:column;border-radius:18px;box-shadow:var(--shadow);background:#fff}
+.dash-post.card.pic:hover{transform:none}
+.dash-post>img{height:150px}
+.dash-post .b{display:flex;flex-direction:column;flex:1;padding:14px 16px 16px}
+.dash-post-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.dash-post-top .tag{margin:0}
+.dash-post h3{margin:8px 0 4px;font-size:1.05rem;line-height:1.35;overflow-wrap:anywhere}
+.dash-post .meta{font-size:.84rem;margin-top:4px}
+.dash-post-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:14px}
+.dash-post-actions .btn{margin:0;flex:1 1 auto;text-align:center;font-size:.84rem;padding:9px 12px;min-height:42px}
+.dash-delete{display:inline-flex;align-items:center;justify-content:center;gap:7px;flex:1 1 auto;min-height:42px;padding:9px 14px;font-size:.84rem;background:#fff;color:#a13f30;border-color:#efd3cd}
+.dash-delete:hover{background:#fdf1ee;box-shadow:none}
+.dash-empty{grid-column:1/-1;text-align:center;background:#fff;border:1px dashed #cbd9ce;border-radius:18px;padding:34px 20px}
+.dash-empty strong{font-size:1.1rem}
+.dash-empty p{margin:6px auto 16px;max-width:42ch}
+.dash-empty .btn{margin:0}
